@@ -1,0 +1,52 @@
+# ============================================================
+# AGS Write-back: Inferred annotations after OWL reasoning
+# Source: Graph Studio — AeroCorp A900X BOM workspace
+# Generated: 2026-03-11T09:00:00Z
+# ============================================================
+
+@prefix mfg:  <http://meridian.com/mfg/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- Inferred OWL class memberships ----------------------------------
+mfg:NC-DEMO-001
+    rdf:type  mfg:FlightCriticalPart ;
+    mfg:inferredRiskScore         "0.87"^^xsd:float ;
+    mfg:owlClassification         "FlightCritical/Structure/Spar" ;
+    mfg:shaclValidationStatus     "PASS" ;
+    mfg:regulatoryScope           "FAR-25" .
+
+mfg:NC-DEMO-002
+    rdf:type  mfg:FlightCriticalPart ;
+    mfg:inferredRiskScore         "0.91"^^xsd:float ;
+    mfg:owlClassification         "FlightCritical/Composite/FuselageSkin" ;
+    mfg:shaclValidationStatus     "PASS" ;
+    mfg:regulatoryScope           "FAR-25" .
+
+# ---- Transitive risk propagation upward through BOM ------------------
+mfg:NC-DEMO-003
+    rdf:type  mfg:SafetyCriticalAssembly ;
+    mfg:inferredMaxNCThreshold    "2"^^xsd:integer ;
+    mfg:transitiveRiskScore       "0.94"^^xsd:float ;
+    mfg:regulatoryScope           "FAR-25" ;
+    mfg:qualityGateStatus         "HOLD" .
+
+# ---- NC cascade propagation ------------------------------------------
+mfg:NC-AEROCORP-2024-001
+    mfg:transitivelyAffects       mfg:NC-DEMO-003 ;
+    mfg:cascadeRisk               "HIGH" ;
+    mfg:regulatoryFlag            mfg:FAA_REPORTABLE ;
+    mfg:inferredEscalationClass   "S1-Critical" .
+
+mfg:NC-AEROCORP-2024-003
+    mfg:transitivelyAffects       mfg:NC-DEMO-003 ;
+    mfg:cascadeRisk               "HIGH" ;
+    mfg:regulatoryFlag            mfg:FAA_REPORTABLE .
+
+# ---- Plant quality gate ----------------------------------------------
+mfg:PLT-AEROCORP-EVR
+    mfg:shaclValidationStatus     "PASS" ;
+    mfg:openCriticalNCCount       "2"^^xsd:integer ;
+    mfg:qualityGateStatus         "HOLD" ;
+    mfg:inferredLineStopRequired  "true"^^xsd:boolean .
